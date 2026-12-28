@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay Phạm Văn Cương</title>
+<meta name="description" content="Sổ tay của Phạm Văn Cương: gần 300 website bán hàng đã dựng, dự án Anh Hair, kinh nghiệm, kỹ năng và công cụ. Từ Sơn, Bắc Ninh.">
+<meta property="og:title" content="Sổ tay Phạm Văn Cương">
+<meta property="og:description" content="Gần 300 website bán hàng đã dựng, nhiều store đã chạy quảng cáo và ra đơn. Từ Sơn, Bắc Ninh.">
+<meta property="og:image" content="cuong.jpg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --night:#140f0b; --card:#2a2019; --line:#4a3a2d;
+  --cream:#f2e8d5; --mut:#c2b39b; --mut-2:#93826c;
+  --paper:#ece2cb; --rule:#c9cfcb; --ink:#2a2019; --ink-mut:#6b5c4c;
+  --red:#8c2e25; --red-2:#a6392e; --gold:#e7b04a;
+  --tab1:#5d9488; --tab2:#d8ad3f; --tab3:#8f7fb8; --tab4:#cf8a80; --tab5:#6a97c4;
+  --display:'Barlow Condensed',Impact,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Be Vietnam Pro',system-ui,sans-serif;
+  --hand:'Patrick Hand','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.brush{position:relative;isolation:isolate}
+.brush::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--b,rgba(30,22,16,.9));border-radius:var(--r,999px);filter:url(#rough)}
+
+/* HERO */
+.scene{position:relative;overflow:hidden;
+  background:
+    radial-gradient(55% 60% at 24% 38%,rgba(247,190,110,.42),transparent 70%),
+    radial-gradient(40% 55% at 92% 40%,rgba(247,190,110,.22),transparent 70%),
+    radial-gradient(100% 90% at 50% 40%,#5b412f 0%,#2b1f16 62%,#150f0b 100%)}
+.win{position:absolute;filter:blur(16px);opacity:.7;border-radius:6px;
+  background:
+    linear-gradient(90deg,transparent 47%,rgba(60,40,25,.85) 47% 53%,transparent 53%),
+    linear-gradient(0deg,transparent 46%,rgba(60,40,25,.85) 46% 52%,transparent 52%),
+    linear-gradient(160deg,#ffd7a0,#e3a560 60%,#b4783f)}
+.win.a{left:2%;top:8%;width:26%;height:72%}
+.win.b{right:-4%;top:10%;width:16%;height:60%;opacity:.45}
+.mote{position:absolute;width:10px;height:10px;border-radius:50%;background:#f3c27e;filter:blur(2px);opacity:.6;left:29%;top:42%}
+.fade{position:absolute;inset:auto 0 0 0;height:140px;background:linear-gradient(transparent,var(--night));pointer-events:none}
+
+.wrap{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:22px clamp(16px,3vw,32px) 60px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}
+.next{flex:0 1 680px;display:flex;align-items:center;gap:12px;padding:9px 22px;text-decoration:none}
+.next b{font-family:var(--display);font-weight:800;color:var(--gold);font-size:21px}
+.next i{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:5px}
+.next span{font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;gap:10px;flex:none}
+.pill{display:flex;align-items:center;gap:10px;padding:7px 18px 7px 8px;font-family:var(--display);font-weight:700;font-size:17px;white-space:nowrap}
+.pill .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill .ic svg{width:14px;height:14px}
+.pill .bars{display:flex;gap:3px}.pill .bars i{width:9px;height:16px;background:var(--cream);border-radius:1px}.pill .bars i:last-child{opacity:.3}
+
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,440px);gap:clamp(16px,2.4vw,36px);align-items:stretch}
+.left{display:flex;flex-direction:column;gap:14px;padding-top:30px}
+.side{display:grid;place-items:center;align-content:center;gap:4px;width:128px;height:76px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:16px;--b:rgba(38,29,22,.95);--r:0 40px 40px 0}
+.side svg{width:26px;height:26px}
+.side .dot{position:absolute;top:10px;right:40px;width:17px;height:17px;border-radius:50%;background:#c63b2e;font:700 11px/17px var(--body);text-align:center;color:#fff}
+.side:hover{color:var(--gold)}
+.reel{margin-top:auto;width:150px}
+.reel .frame{position:relative;display:block;aspect-ratio:16/9;border:2px solid #d8cdb7;overflow:hidden;background:#000;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
+.reel img.on{opacity:1}
+.reel .cap{position:absolute;right:6px;bottom:4px;text-align:right;font-family:var(--display);font-weight:800;font-size:13px;line-height:1.05;text-shadow:0 1px 4px #000}
+.reel .cap em{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:16px;color:#fff}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:9px}
+.dots button{all:unset;cursor:pointer;width:7px;height:7px;border-radius:50%;background:rgba(242,232,213,.28)}
+.dots button.on{background:var(--cream)}
+
+.center{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.person{width:min(300px,70%);margin-bottom:-46px;position:relative;z-index:0}
+.glow{animation:blink 6s infinite}@keyframes blink{0%,46%,50%,100%{opacity:1}48%{opacity:.2}}
+.dialog{position:relative;z-index:1;width:100%;max-width:680px;padding:34px 30px 18px;color:var(--ink);--b:var(--paper);--r:10px;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.dialog .tag{position:absolute;left:30px;top:-17px;padding:6px 26px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.12em;color:var(--cream);background:#1f1712;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.dialog .q{position:absolute;right:-10px;top:-20px;width:40px;height:40px;border-radius:50%;background:#1f1712;color:var(--cream);display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper)}
+.dialog .q svg{width:18px;height:18px}
+.dialog p{text-align:center;font-weight:500;font-size:16.5px;line-height:1.75;min-height:5.25em;display:grid;place-items:center}
+.dialog .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-mut)}
+.dialog .foot span:last-child{animation:bob 1.2s infinite}@keyframes bob{50%{transform:translateY(3px)}}
+
+.right{position:relative}
+.tabs{display:flex;gap:6px;padding:0 44px 0 46px;position:relative;z-index:1}
+.tabs a{width:46px;height:36px;border-radius:4px 4px 0 0;display:grid;place-items:center;font:700 13px var(--display);color:#2a2019;text-decoration:none;transform:translateY(8px);transition:transform .15s;box-shadow:inset 0 -6px 8px rgba(0,0,0,.08)}
+.tabs a:hover{transform:translateY(0)}
+.tabs a:nth-child(1){background:var(--tab1)}.tabs a:nth-child(2){background:var(--tab2)}.tabs a:nth-child(3){background:var(--tab3)}.tabs a:nth-child(4){background:var(--tab4);margin-left:auto}.tabs a:nth-child(5){background:var(--tab5)}
+.book{position:relative;padding:24px 26px 22px 46px;color:var(--ink);transform:rotate(1deg);
+  background:linear-gradient(90deg,transparent 30px,rgba(184,87,74,.55) 30px 31px,transparent 31px),repeating-linear-gradient(180deg,transparent 0 27px,var(--rule) 27px 28px),var(--paper);
+  border-radius:3px;box-shadow:0 2px 0 #ddd1b6,0 5px 0 #cdbf9f,0 24px 50px rgba(0,0,0,.5)}
+.book::after{content:"";position:absolute;right:18px;top:-6px;bottom:-14px;width:2px;background:#7a2a22;transform:rotate(1.5deg)}
+.book .it{font-family:var(--serif);font-style:italic;font-weight:600;font-size:19px;color:#5b4a3a}
+.hexes{display:grid;justify-items:center;padding:14px 0 6px}
+.hex{width:min(230px,58vw);aspect-ratio:1.13;display:grid;place-content:center;text-align:center;text-decoration:none;color:var(--cream);clip-path:polygon(25% 3%,75% 3%,99% 50%,75% 97%,25% 97%,1% 50%);transition:transform .2s}
+.hex:hover{transform:scale(1.04) rotate(-1deg)}
+.hex svg{width:40px;height:40px;margin:0 auto 4px}
+.hex b{display:block;font-family:var(--display);font-weight:800;font-size:46px;line-height:1.1;padding-bottom:.05em}
+.hex small{display:block;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.hex.red{background:radial-gradient(circle at 40% 30%,var(--red-2),var(--red))}
+.hex.dark{width:min(170px,44vw);margin-top:-22px;margin-right:60px;background:radial-gradient(circle at 40% 30%,#3a2e27,#1d1611)}
+.hex.dark b{font-size:34px}.hex.dark svg{width:28px;height:28px}
+.book .pick{display:block;text-align:right;margin-top:2px}
+.pen{position:absolute;right:-26px;bottom:-30px;width:120px;transform:rotate(-38deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.45));z-index:3}
+.nav{position:relative;margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);padding:14px 10px;--b:rgba(36,27,20,.95);--r:40px}
+.nav a{display:grid;justify-items:center;gap:4px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:16px}
+.nav svg{width:30px;height:30px}
+.nav a:hover{color:var(--gold)}
+.nav .flag{position:absolute;top:-16px;left:18px;padding:2px 12px;background:var(--red-2);font:700 13px var(--display);color:#fff}
+.nav .flag::after{content:"";position:absolute;left:50%;bottom:-6px;border:6px solid transparent;border-top-color:var(--red-2);border-bottom:0;transform:translateX(-50%)}
+
+/* SECTIONS */
+.sec{max-width:1320px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 30px}
+.title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;margin-bottom:24px}
+.title h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,56px);line-height:1.1}
+.title span{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ch{display:flex;flex-direction:column;padding:14px 14px 18px;text-decoration:none;--b:var(--card);--r:14px;transition:transform .2s}
+.ch:hover{transform:translateY(-4px)}
+.ch .thumb{aspect-ratio:16/10;overflow:hidden;border:1px solid #000;background:#000;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.ch .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ch .no{font-family:var(--hand);font-size:22px;color:var(--gold);margin:14px 2px 2px}
+.ch h3{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.2;margin:0 2px 6px}
+.ch p{color:var(--mut);font-size:14px;margin:0 2px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%;padding:12px;background:linear-gradient(135deg,#3a2b20,#1c1510)}
+.numbers div{display:grid;align-content:center;text-align:center;border:1px solid rgba(231,176,74,.25);border-radius:4px}
+.numbers b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--gold)}
+.numbers small{font-size:11px;color:var(--mut)}
+
+.chapter{border-top:1px solid rgba(242,232,213,.08)}
+.chead{margin-bottom:24px}
+.chead .no{font-family:var(--hand);font-size:26px;color:var(--gold)}
+.chead h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,52px);line-height:1.1}
+.chead p{color:var(--mut);margin-top:4px;max-width:70ch}
+
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(14px,2vw,22px);--b:var(--card);--r:16px}
+.feature .thumb{aspect-ratio:16/10;overflow:hidden;border:1px solid #000;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.feature .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.feature ul{padding-left:20px;display:grid;gap:8px;color:#e8dcc6}
+.feature li::marker{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chips span{padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(242,232,213,.05);font-size:13px;color:var(--mut)}
+.out{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;font-weight:700;color:var(--gold);text-decoration:none}
+.out:hover{text-decoration:underline}
+
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.site{padding:12px 12px 16px;--b:var(--card);--r:14px}
+.site .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #000;background:#000}
+.site .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.live{position:absolute;left:8px;top:8px;z-index:1;display:flex;align-items:center;gap:6px;padding:3px 10px;border-radius:3px;background:rgba(20,15,11,.85);font:700 12.5px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.live i{width:8px;height:8px;border-radius:50%;background:#e2483a;box-shadow:0 0 0 3px rgba(226,72,58,.25);animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(226,72,58,0)}}
+.site h3{font-family:var(--display);font-weight:700;font-size:23px;margin:12px 2px 0}
+.site .meta{font-size:13px;color:var(--mut-2);margin:0 2px 6px}
+.site p{font-size:14.5px;color:#e2d6c0;margin:0 2px}
+.site .out{margin:4px 2px 0;font-size:14px;min-height:36px}
+.note{margin-top:18px;font-family:var(--hand);font-size:19px;color:var(--mut-2)}
+
+.quest{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 28px;padding:22px 24px;--b:var(--card);--r:14px;margin-bottom:14px}
+.quest .when{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15;color:var(--gold)}
+.quest .when small{display:block;font:500 13px var(--body);color:var(--mut-2);margin-top:6px}
+.quest h3{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.15}
+.quest .where{color:var(--mut);margin:2px 0 10px;font-size:14.5px}
+.quest ul{padding-left:20px;display:grid;gap:5px;color:#e2d6c0;font-size:15px}
+.quest li::marker{color:var(--gold)}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{padding:20px 20px 22px;--b:var(--card);--r:14px}
+.skill h3{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:23px;margin-bottom:10px}
+.skill h3 i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.skill ul{list-style:none;padding:0;display:grid;gap:5px;color:#e2d6c0;font-size:14.5px}
+.skill li{padding-left:16px;position:relative}.skill li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:2px;background:var(--c)}
+
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tool{display:flex;align-items:center;gap:12px;padding:12px 14px;--b:var(--card);--r:12px}
+.tool .mono{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font:800 17px var(--display);color:#fff;background:var(--c)}
+.tool b{display:block;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.15}
+.tool small{display:block;color:var(--mut-2);font-size:12.5px;line-height:1.35}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.edu div{padding:18px 20px;--b:var(--card);--r:14px}
+.edu h3{font-family:var(--display);font-weight:700;font-size:23px}
+.edu p{color:var(--mut)}
+
+.contact{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(18px,3vw,32px);--b:var(--card);--r:18px}
+.polaroid{background:#f5efe2;padding:10px 10px 40px;transform:rotate(-3deg);box-shadow:0 16px 30px rgba(0,0,0,.45);position:relative;width:100%;max-width:240px}
+.polaroid img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--hand);font-size:21px;color:var(--ink)}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;transform:translateX(-50%) rotate(2deg);background:rgba(231,176,74,.6)}
+.contact .lead{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.35;margin-bottom:18px}
+.lines{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:22px}
+.lines li{display:flex;gap:12px;align-items:center;font-size:16.5px}
+.lines svg{width:22px;height:22px;color:var(--gold);flex:none}
+.lines a{font-weight:600;text-underline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;font:800 17px var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--cream);background:var(--red);border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.btn.alt{background:transparent;border:2px solid var(--line)}
+.btn:hover{filter:brightness(1.12)}
+.btn svg{width:18px;height:18px}
+footer{text-align:center;padding:30px 16px 44px;color:var(--mut-2);font-size:14px}
+footer a{color:var(--gold)}
+
+@media (max-width:1100px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+  .left{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;padding-top:0;order:3}
+  .side{--r:30px;width:auto;flex:1;max-width:150px;height:62px}
+  .side .dot{right:22px;top:6px}
+  .reel{margin-top:0;margin-left:auto}
+  .toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:800px){
+  .hud{flex-direction:column;align-items:stretch}
+  .next{flex:none}
+  .pills{justify-content:flex-start}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .center{order:1}.left{order:2;justify-content:center}.right{order:3;max-width:440px;width:100%;margin:10px auto 0}
+  .reel{order:9;margin:12px auto 0;width:min(360px,100%)}
+  .feature,.contact{grid-template-columns:minmax(0,1fr)}
+  .contact{justify-items:center}.contact > div{justify-self:stretch}
+  .grid.three,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .next span{font-size:14px}
+  .pill{font-size:15px;padding:6px 14px 6px 7px}
+  .dialog{padding:32px 18px 16px}.dialog p{font-size:15.5px}
+  .toc,.grid.two,.grid.three,.skills,.edu{grid-template-columns:minmax(0,1fr)}
+  .quest{grid-template-columns:minmax(0,1fr);padding:18px}
+  .tools{grid-template-columns:minmax(0,1fr)}
+  .nav a{font-size:14px}.nav svg{width:26px;height:26px}
+  .book{padding:22px 16px 20px 40px}
+  .pen{width:90px;right:-8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+
+<header class="scene" id="top">
+  <div class="win a" aria-hidden="true"></div><div class="win b" aria-hidden="true"></div><div class="mote" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hud">
+      <a class="next brush" href="#muc-luc"><b>Next</b><i>▸▸</i><span>Mở sổ tay: xem gần 300 website đã dựng</span></a>
+      <div class="pills">
+        <div class="pill brush"><span class="ic" style="background:#7b5bd6"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l12 7-12 7z"/></svg></span>~300 website</div>
+        <div class="pill brush"><span class="ic" style="background:#c9b38c;color:#2a2019"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span>4 thị trường</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="left">
+        <a class="side brush" href="#chuong-2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8a2.5 2.5 0 0 0 2.4 2zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>Mới nhất</a>
+        <a class="side brush" href="#lien-he"><span class="dot">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>Liên hệ</a>
+        <a class="side brush" href="#ky-nang"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 3-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 3-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-3 2-1.7a6 6 0 0 1 0-1.9l-2-1.7 1.7-3 2.5.9c.5-.4 1.1-.7 1.7-.9L10.3 2zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Kỹ năng</a>
+        <div class="reel">
+          <a class="frame" href="#chuong-2" aria-label="Xem các store đang ra đơn">
+            <img class="on" src="gratoprint.jpg" alt=""><img src="fentiluxury.jpg" alt=""><img src="donariky.jpg" alt=""><img src="lyrapre.jpg" alt="">
+            <span class="cap"><em>Đang ra đơn!</em><span id="reelName">Gratoprint</span></span>
+          </a>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <div class="center">
+        <svg class="person" viewBox="0 0 320 300" aria-hidden="true">
+          <defs>
+            <radialGradient id="lens"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff4d8"/><stop offset="1" stop-color="#fff4d8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18120d"/><stop offset="1" stop-color="#0c0906"/></linearGradient>
+          </defs>
+          <path d="M20 300 C30 236 84 206 160 206 C236 206 290 236 300 300 Z" fill="url(#sk)"/>
+          <path d="M136 210 L160 250 L184 210 Z" fill="#2b2018"/>
+          <path d="M124 214 L160 262 L196 214" fill="none" stroke="#2f241b" stroke-width="3"/>
+          <rect x="138" y="160" width="44" height="58" rx="14" fill="#100c08"/>
+          <ellipse cx="160" cy="112" rx="66" ry="76" fill="url(#sk)"/>
+          <path d="M92 104 C86 44 128 22 166 24 C210 26 238 54 232 110 C222 86 202 74 182 80 C174 66 158 62 140 72 C124 66 104 76 92 104 Z" fill="#090604"/>
+          <ellipse cx="96" cy="122" rx="9" ry="16" fill="#100c08"/><ellipse cx="224" cy="122" rx="9" ry="16" fill="#100c08"/>
+          <g class="glow">
+            <circle cx="132" cy="122" r="9" fill="#fff"/><circle cx="188" cy="122" r="9" fill="#fff"/>
+            <circle cx="132" cy="122" r="22" fill="url(#lens)" opacity=".5"/><circle cx="188" cy="122" r="22" fill="url(#lens)" opacity=".5"/>
+          </g>
+          <circle cx="132" cy="122" r="21" fill="none" stroke="#040302" stroke-width="5"/>
+          <circle cx="188" cy="122" r="21" fill="none" stroke="#040302" stroke-width="5"/>
+          <path d="M153 120 Q160 115 167 120" stroke="#040302" stroke-width="5" fill="none"/>
+        </svg>
+        <div class="dialog brush" id="dlg" role="button" tabindex="0" aria-label="Lời giới thiệu, bấm để đọc tiếp">
+          <span class="tag">PHẠM VĂN CƯƠNG</span>
+          <span class="q" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <p id="line" aria-live="polite">Xin chào! Mình là Cương, tốt nghiệp ngành Công nghệ thông tin tại Đại học Thủ đô Hà Nội.</p>
+          <div class="foot"><span id="count">1 / 5</span><span>▼</span></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="tabs">
+          <a href="#chuong-1" title="Chương I">I</a><a href="#chuong-2" title="Chương II">II</a><a href="#chuong-3" title="Chương III">III</a><a href="#chuong-4" title="Chương IV">IV</a><a href="#lien-he" title="Liên hệ">V</a>
+        </div>
+        <div class="book">
+          <span class="it">Bắt đầu</span>
+          <div class="hexes">
+            <a class="hex red" href="#chuong-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1v14c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><b>DỰ ÁN</b><small>Đọc từ chương I</small></a>
+            <a class="hex dark" href="#muc-luc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/></svg><b>MỤC LỤC</b><small>Chọn chương</small></a>
+          </div>
+          <span class="it pick">Chọn chương</span>
+          <svg class="pen" viewBox="0 0 120 24" aria-hidden="true"><rect x="10" y="5" width="86" height="14" rx="3" fill="#1d2a44"/><rect x="18" y="5" width="8" height="14" fill="#c9a24a"/><path d="M96 5 L116 12 L96 19 Z" fill="#c9a24a"/><path d="M110 10 L116 12 L110 14 Z" fill="#222"/><rect x="2" y="7" width="10" height="10" rx="2" fill="#141c2e"/></svg>
+        </div>
+        <nav class="nav brush" aria-label="Điều hướng">
+          <span class="flag">~300 web</span>
+          <a href="#chuong-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Dự án</a>
+          <a href="#chuong-4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm12 0h-2v3.8A3 3 0 0 0 19 8z"/></svg>Kinh nghiệm</a>
+          <a href="#ky-nang"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Kỹ năng</a>
+          <a href="#lien-he"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="10" cy="14" r="7"/><circle cx="18.5" cy="5.5" r="2.5"/></svg>Liên hệ</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="sec" id="muc-luc">
+    <div class="title"><h2>Mục lục</h2><span>4 chương · 03/2025 đến nay</span></div>
+    <div class="toc">
+      <a class="ch brush" href="#chuong-1"><div class="thumb"><img src="anhhair.jpg" alt="Trang chủ Anh Hair" loading="lazy" width="800" height="505"></div><span class="no">Chương I</span><h3>Anh Hair · Dự án tâm huyết</h3><p>Alibaba, anhhair.com, anhhair.us · ảnh AI, SEO</p></a>
+      <a class="ch brush" href="#chuong-2"><div class="thumb"><img src="gratoprint.jpg" alt="Trang chủ Gratoprint" loading="lazy" width="799" height="455"></div><span class="no">Chương II</span><h3>Store chạy quảng cáo · Đang ra đơn</h3><p>Gratoprint, Fentiluxury, Donariky, Lyra Pre</p></a>
+      <a class="ch brush" href="#chuong-3"><div class="thumb"><img src="luxury.jpg" alt="Trang chủ Luxury Merch King" loading="lazy" width="800" height="505"></div><span class="no">Chương III</span><h3>Gần 300 website · QHD Global</h3><p>WordPress, Shopify, hệ thống riêng · 4 thị trường</p></a>
+      <a class="ch brush" href="#chuong-4"><div class="thumb"><div class="numbers"><div><b>~300</b><small>website</small></div><div><b>86</b><small>nguồn dữ liệu</small></div><div><b>5,5 tr</b><small>sản phẩm</small></div><div><b>B2</b><small>tiếng Anh</small></div></div></div><span class="no">Chương IV</span><h3>Kinh nghiệm · Kỹ năng · Công cụ</h3><p>Website, video, hành chính, AI</p></a>
+    </div>
+  </section>
+
+  <section class="sec chapter" id="chuong-1">
+    <div class="chead"><span class="no">Chương I</span><h2>Anh Hair · Dự án tâm huyết</h2><p>Xưởng tóc xuất khẩu ở Từ Sơn, Bắc Ninh, bán sỉ cho khách nước ngoài. Làm remote từ 02/2026 đến 11/2026, song song công việc chính.</p></div>
+    <article class="feature brush">
+      <div class="thumb"><img src="anhhair.jpg" alt="Trang chủ Anh Hair" loading="lazy" width="800" height="505"></div>
+      <div>
+        <ul>
+          <li>Vận hành gian hàng Alibaba: đăng sản phẩm, tối ưu tiêu đề và từ khóa để khách sỉ nước ngoài tìm thấy.</li>
+          <li>Xây dựng và quản lý anhhair.com, anhhair.us: hệ thống lại toàn bộ sản phẩm, danh mục, biến thể theo chất lượng và độ dài.</li>
+          <li>Tạo bộ ảnh sản phẩm bằng AI, viết nội dung bán hàng tiếng Anh và bài blog chuẩn SEO.</li>
+          <li>Thiết lập email tên miền, GA4, Search Console và chuỗi email chăm sóc khách tự động.</li>
+        </ul>
+        <div class="chips"><span>Alibaba</span><span>Shopify</span><span>WordPress</span><span>Ảnh AI</span><span>SEO</span><span>Email marketing</span></div>
+        <a class="out" href="https://anhhair.us" target="_blank" rel="noopener">Xem anhhair.us ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec chapter" id="chuong-2">
+    <div class="chead"><span class="no">Chương II</span><h2>Store chạy quảng cáo · Đang ra đơn</h2><p>Một số store mình xây dựng, hiện đang chạy quảng cáo và có đơn hàng từ khách Mỹ.</p></div>
+    <div class="grid two">
+      <article class="site brush"><div class="thumb"><span class="live"><i></i>Đang ra đơn</span><img src="gratoprint.jpg" alt="Trang chủ Gratoprint" loading="lazy" width="799" height="455"></div><h3>Gratoprint</h3><p class="meta">Áo jersey, hoodie, giày in theo đơn</p><p>Xây dựng store từ đầu đến khi chạy quảng cáo: giao diện, trải nghiệm mua hàng, thanh toán, vận chuyển và chuẩn Google Merchant Center.</p><a class="out" href="https://gratoprint.com" target="_blank" rel="noopener">gratoprint.com ↗</a></article>
+      <article class="site brush"><div class="thumb"><span class="live"><i></i>Đang ra đơn</span><img src="fentiluxury.jpg" alt="Trang chủ Fentiluxury" loading="lazy" width="799" height="455"></div><h3>Fentiluxury</h3><p class="meta">Giày dép, sandal, giày thể thao</p><p>Thiết kế giao diện, cấu hình sản phẩm và biến thể size, đồng bộ thông tin doanh nghiệp trên toàn store.</p><a class="out" href="https://fentiluxury.com" target="_blank" rel="noopener">fentiluxury.com ↗</a></article>
+      <article class="site brush"><div class="thumb"><span class="live"><i></i>Đang ra đơn</span><img src="donariky.jpg" alt="Trang chủ Donariky" loading="lazy" width="788" height="443"></div><h3>Donariky</h3><p class="meta">Giày thể thao, sandal</p><p>Dựng store hoàn chỉnh: trang chủ theo bộ sưu tập, trang sản phẩm, quy trình đặt hàng và hệ thống trang thông tin.</p><a class="out" href="https://donariky.com" target="_blank" rel="noopener">donariky.com ↗</a></article>
+      <article class="site brush"><div class="thumb"><span class="live"><i></i>Đang ra đơn</span><img src="lyrapre.jpg" alt="Trang chủ Lyra Pre" loading="lazy" width="799" height="455"></div><h3>Lyra Pre</h3><p class="meta">Áo thun thể thao in tên và số</p><p>Xây dựng store và luồng mua hàng cho sản phẩm cá nhân hóa, sẵn sàng cho chiến dịch quảng cáo.</p><a class="out" href="https://lyrapre.com" target="_blank" rel="noopener">lyrapre.com ↗</a></article>
+    </div>
+  </section>
+
+  <section class="sec chapter" id="chuong-3">
+    <div class="chead"><span class="no">Chương III</span><h2>Gần 300 website · QHD Global</h2><p>Store bán hàng cho Mỹ, Anh, Canada và Úc trên WordPress, WooCommerce, Shopify và hệ thống quản trị riêng. Đây là một vài store tiêu biểu.</p></div>
+    <div class="grid three">
+      <article class="site brush"><div class="thumb"><img src="luxury.jpg" alt="Trang chủ Luxury Merch King" loading="lazy" width="800" height="505"></div><h3>Luxury Merch King</h3><p class="meta">WordPress, Flatsome · đồ da, đồng hồ</p><p>Giao diện cao cấp, thanh toán PayPal, bán toàn cầu.</p><a class="out" href="https://luxurymerchking.com" target="_blank" rel="noopener">luxurymerchking.com ↗</a></article>
+      <article class="site brush"><div class="thumb"><img src="zodaluna.jpg" alt="Trang chủ Zodaluna" loading="lazy" width="800" height="505"></div><h3>Zodaluna</h3><p class="meta">WooCommerce · thời trang in theo yêu cầu</p><p>Thiết kế trang chủ, trang sản phẩm, chuyển website sang tên miền mới.</p><a class="out" href="https://zodaluna.com" target="_blank" rel="noopener">zodaluna.com ↗</a></article>
+      <article class="site brush"><div class="thumb"><img src="hearth.jpg" alt="Trang chủ Hearthandhood" loading="lazy" width="800" height="505"></div><h3>Hearthandhood</h3><p class="meta">Hệ thống riêng · đồ golf in tên</p><p>Thiết kế trang chủ và hoàn thiện store cho Mỹ và Anh.</p><a class="out" href="https://hearthandhood.shop" target="_blank" rel="noopener">hearthandhood.shop ↗</a></article>
+      <article class="site brush"><div class="thumb"><img src="cedrova.jpg" alt="Trang chủ Cedrova" loading="lazy" width="800" height="505"></div><h3>Cedrova</h3><p class="meta">Hệ thống riêng · tranh treo tường</p><p>Store cho 4 thị trường, ý tưởng logo và banner bằng AI.</p><a class="out" href="https://cedrova.shop" target="_blank" rel="noopener">cedrova.shop ↗</a></article>
+      <article class="site brush"><div class="thumb"><img src="zestar.jpg" alt="Trang chủ Zestarsport" loading="lazy" width="800" height="505"></div><h3>Zestarsport</h3><p class="meta">Hệ thống riêng · giày thể thao</p><p>Giao diện phong cách Thụy Sĩ, cấu hình biến thể size giày.</p><a class="out" href="https://zestarsport.com" target="_blank" rel="noopener">zestarsport.com ↗</a></article>
+      <article class="site brush"><div class="thumb"><img src="teatime.jpg" alt="Trang chủ Tea Time Threads" loading="lazy" width="800" height="505"></div><h3>Tea Time Threads</h3><p class="meta">Hệ thống riêng · đồ bowling</p><p>Trang chủ theo bộ ảnh riêng, hoàn thiện store cho Mỹ và Anh.</p><a class="out" href="https://teatimethreads.shop" target="_blank" rel="noopener">teatimethreads.shop ↗</a></article>
+    </div>
+    <p class="note">Các store thuộc về chủ store. Mình phụ trách phần việc ghi dưới mỗi ảnh.</p>
+  </section>
+
+  <section class="sec chapter" id="chuong-4">
+    <div class="chead"><span class="no">Chương IV</span><h2>Kinh nghiệm</h2></div>
+    <div class="quest brush">
+      <div class="when">09/2025<br>12/2026<small>QHD Global, Hà Nội</small></div>
+      <div><h3>Nhân viên xây dựng website thương mại điện tử</h3><p class="where">Store bán hàng cho Mỹ, Anh, Canada, Úc</p>
+        <ul>
+          <li>Xây dựng store từ đầu đến khi sẵn sàng bán hàng: thiết kế giao diện, cấu hình chức năng, thanh toán và vận chuyển.</li>
+          <li>Hoàn thiện nội dung theo tiêu chuẩn Google Merchant Center để store đủ điều kiện chạy quảng cáo.</li>
+          <li>Khai thác và chuẩn hóa dữ liệu sản phẩm từ 86 website, khoảng 5,5 triệu sản phẩm, xây quy trình nhập liệu hàng loạt.</li>
+          <li>Quản lý tên miền, DNS, VPS, chuyển và khôi phục website khi gặp sự cố.</li>
+          <li>Sản xuất video quảng cáo và ảnh sản phẩm bằng AI, thiết kế banner.</li>
+        </ul></div>
+    </div>
+    <div class="quest brush">
+      <div class="when">02/2026<br>11/2026<small>Anh Hair · remote</small></div>
+      <div><h3>Alibaba và website</h3><p class="where">Xưởng tóc xuất khẩu ở Từ Sơn, Bắc Ninh · song song công việc chính</p>
+        <ul>
+          <li>Vận hành gian hàng Alibaba, xây dựng và quản lý anhhair.com, anhhair.us.</li>
+          <li>Ảnh sản phẩm bằng AI, nội dung bán hàng, SEO, email marketing.</li>
+        </ul></div>
+    </div>
+    <div class="quest brush">
+      <div class="when">03/2025<br>09/2025<small>Công ty Vdone</small></div>
+      <div><h3>Quay dựng video và hành chính</h3><p class="where">Video sự kiện, MV, video giới thiệu</p>
+        <ul>
+          <li>Quay, chụp và dựng video bằng CapCut, DaVinci Resolve. Thiết kế hình ảnh truyền thông.</li>
+          <li>Soạn giấy tờ, lưu trữ hồ sơ, viết đề xuất, tìm và thuê nhân sự bên ngoài khi dự án cần.</li>
+        </ul></div>
+    </div>
+    <div class="edu">
+      <div class="brush"><h3>Đại học Thủ đô Hà Nội</h3><p>Cử nhân Công nghệ thông tin · 2021 đến 2025</p></div>
+      <div class="brush"><h3>Tiếng Anh B2 (bậc 4)</h3><p>Đại học Thủ đô Hà Nội cấp · 04/2025</p></div>
+    </div>
+  </section>
+
+  <section class="sec chapter" id="ky-nang">
+    <div class="chead"><span class="no">Kỹ năng</span><h2>Mình làm được gì</h2></div>
+    <div class="skills">
+      <div class="skill brush" style="--c:var(--tab1)"><h3><i></i>Website và thương mại điện tử</h3><ul><li>Xây dựng store từ đầu đến khi bán hàng</li><li>Cấu hình sản phẩm, thanh toán, vận chuyển</li><li>Chuẩn hóa store cho Google Merchant Center</li><li>SEO, GA4, Search Console</li></ul></div>
+      <div class="skill brush" style="--c:var(--tab5)"><h3><i></i>Kỹ thuật và hệ thống</h3><ul><li>Tên miền, DNS, VPS, email tên miền</li><li>Sao lưu, chuyển và khôi phục website</li><li>Cài đặt Windows, phần mềm, mạng LAN, máy in</li><li>Microsoft 365, hỗ trợ từ xa</li></ul></div>
+      <div class="skill brush" style="--c:var(--tab2)"><h3><i></i>Nội dung và bán hàng</h3><ul><li>Nội dung bán hàng tiếng Anh</li><li>Vận hành gian hàng Alibaba</li><li>Email marketing tự động</li><li>Google Ads cơ bản</li></ul></div>
+      <div class="skill brush" style="--c:var(--tab4)"><h3><i></i>Hình ảnh và video</h3><ul><li>Quay, chụp, dựng video</li><li>Thiết kế banner, ảnh sản phẩm</li><li>Sản xuất video quảng cáo và ảnh sản phẩm bằng AI</li></ul></div>
+      <div class="skill brush" style="--c:var(--tab3)"><h3><i></i>Dữ liệu và AI</h3><ul><li>Khai thác, chuẩn hóa dữ liệu sản phẩm</li><li>Nhập liệu hàng loạt bằng bảng tính</li><li>Dùng AI để viết code, nội dung, tự động hóa</li></ul></div>
+      <div class="skill brush" style="--c:var(--red-2)"><h3><i></i>Làm việc</h3><ul><li>Soạn thảo văn bản, lưu trữ hồ sơ</li><li>Làm việc nhóm, giao tiếp</li><li>Quản lý thời gian khi làm song song nhiều việc</li><li>Tiếng Anh B2</li></ul></div>
+    </div>
+
+    <div class="chead" style="margin-top:40px"><span class="no">Công cụ</span><h2>Dùng hằng ngày</h2></div>
+    <div class="tools">
+      <div class="tool brush"><span class="mono" style="--c:#3b6ea5">WP</span><div><b>WordPress</b><small>Dựng web, WooCommerce, Flatsome</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#5e8e3e">Sh</span><div><b>Shopify</b><small>Dựng và quản lý store</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#2f6f73">CP</span><div><b>CyberPanel</b><small>VPS, tên miền, email</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#c0682a">Al</span><div><b>Alibaba</b><small>Gian hàng bán sỉ</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#3c7d5a">MC</span><div><b>Merchant Center</b><small>Chuẩn hóa store chạy quảng cáo</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#c48a1c">GA</span><div><b>GA4, Search Console</b><small>Đo lường, SEO</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#7a4e9c">RM</span><div><b>Rank Math</b><small>Tối ưu bài viết SEO</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#2d7a4f">GS</span><div><b>Google Sheets, Excel</b><small>Dữ liệu, nhập liệu hàng loạt</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#b3593a">Cl</span><div><b>Claude</b><small>Code, nội dung, tự động hóa</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#4c6fbf">AG</span><div><b>Google Antigravity</b><small>Viết công cụ bằng AI</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#3a3a3a">Cc</span><div><b>CapCut</b><small>Dựng video nhanh</small></div></div>
+      <div class="tool brush"><span class="mono" style="--c:#8a3b3b">DR</span><div><b>DaVinci Resolve</b><small>Dựng và chỉnh màu video</small></div></div>
+    </div>
+  </section>
+
+  <section class="sec chapter" id="lien-he">
+    <div class="chead"><span class="no">Liên hệ</span><h2>Nói chuyện với mình</h2></div>
+    <div class="contact brush">
+      <figure class="polaroid"><img src="cuong.jpg" alt="Ảnh Phạm Văn Cương" width="600" height="800"><figcaption>Phạm Văn Cương</figcaption></figure>
+      <div>
+        <p class="lead">Cảm ơn bạn đã đọc sổ tay của mình. Cứ nhắn, mình phản hồi trong ngày.</p>
+        <ul class="lines">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:phamcuongggwork@gmail.com">phamcuongggwork@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:0385891296">0385 891 296</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Đa Hội, Phù Khê, Từ Sơn, Bắc Ninh</li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="CV-Website-Pham-Van-Cuong.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Tải CV</a>
+          <a class="btn alt" href="mailto:phamcuongggwork@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Gửi email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Sổ tay Phạm Văn Cương · <a href="#top">Về đầu trang ↑</a></footer>
+
+<script>
+(function(){
+  var lines=[
+    "Xin chào! Mình là Cương, tốt nghiệp ngành Công nghệ thông tin tại Đại học Thủ đô Hà Nội.",
+    "Mình làm website và thương mại điện tử, đã xây dựng gần 300 website bán hàng cho khách Mỹ, Anh, Canada và Úc.",
+    "Nhiều store mình dựng đã chạy quảng cáo và ra đơn hàng thật.",
+    "Mình còn quay dựng video, làm nội dung bán hàng và dùng AI hằng ngày trong công việc.",
+    "Mở sổ tay để xem các dự án của mình nhé!"
+  ];
+  var i=0,line=document.getElementById('line'),count=document.getElementById('count'),dlg=document.getElementById('dlg');
+  function next(){ if(i===lines.length-1){document.getElementById('muc-luc').scrollIntoView();i=0;} else {i++;} line.textContent=lines[i]; count.textContent=(i+1)+' / '+lines.length; }
+  dlg.addEventListener('click',next);
+  dlg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
+
+  var names=['Gratoprint','Fentiluxury','Donariky','Lyra Pre'];
+  var imgs=document.querySelectorAll('.reel img'),dots=document.getElementById('dots'),nm=document.getElementById('reelName'),k=0,timer;
+  names.forEach(function(n,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ảnh '+n);b.addEventListener('click',function(){go(j);restart();});dots.appendChild(b);});
+  function go(j){imgs[k].classList.remove('on');dots.children[k].classList.remove('on');k=j;imgs[k].classList.add('on');dots.children[k].classList.add('on');nm.textContent=names[k];}
+  function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go((k+1)%names.length);},3500);}}
+  go(0);restart();
+})();
+</script>
+</body>
+</html>
